@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b4d">
+  <meta name="theme-color" content="#fff8f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Флажковые гирлянды для праздников">
+  <meta property="og:description" content="Яркие флажковые гирлянды для мероприятий. 197 ₽ за метр, продажа от 1 метра.">
+  <meta property="og:image" content="https://fober427.github.io/FLAGSchool/images/flags1.jpg">
   <meta name="description" content="Праздничные флажковые гирлянды для школ, мероприятий, улиц и кафе. Продажа от 1 метра.">
   <title>Флажки для праздников — гирлянды для ярких событий</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,6 +224,84 @@
       .btn { min-height: 54px; }
     }
 
+
+    :root { --content: 1180px; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); }
+    .brand { gap: 12px; font-size: 13px; }
+    .brand-mark { flex: 0 0 42px; width: 42px; height: 42px; font-size: 22px; }
+    .nav { min-height: 82px; }
+    .nav-links { gap: clamp(14px, 2vw, 27px); }
+    .nav-links a { font-size: 12px; }
+    .nav-links .nav-phone { padding: 11px 16px; border: 1px solid #ffd4c7; border-radius: 999px; background: #fff1eb; }
+    .hero { padding: clamp(58px, 7vw, 94px) 0 clamp(62px, 7vw, 92px); }
+    .hero-grid { grid-template-columns: 1.05fr .95fr; gap: clamp(34px, 5vw, 70px); }
+    .hero h1 { max-width: 700px; font-size: clamp(39px, 5vw, 66px); }
+    .hero-copy { max-width: 560px; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; }
+    .hero-photo img { height: clamp(330px, 39vw, 490px); }
+    .photo-note { left: -18px; bottom: 26px; padding: 17px 21px; }
+    .hero-actions { gap: 13px; }
+    .btn { min-height: 56px; padding-inline: 25px; font-size: 13px; }
+    .btn:active { transform: translateY(0) scale(.98); }
+    section { padding: clamp(66px, 7vw, 92px) 0; }
+    .section-head { margin-bottom: 42px; }
+    .section-head p { font-size: 14px; line-height: 1.75; }
+    .product-card, .material-card, .shape-card { border-radius: 24px; }
+    .product-card img { height: 250px; }
+    .card-body { min-height: 120px; }
+    .product-card p, .material-card p, .shape-card p { line-height: 1.7; }
+    .video-card { padding: 18px; }
+    .video-card video { height: 205px; }
+    .price-box { border: 1px solid rgba(255,255,255,.7); }
+    .contact-panel { padding: clamp(28px, 4vw, 48px); }
+    a:focus-visible, button:focus-visible, img[onclick]:focus-visible { outline: 3px solid #168f88; outline-offset: 4px; }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid #f0dcd1; border-radius: 14px; background: white; color: var(--ink); font-size: 22px; cursor: pointer; }
+    .mobile-nav { display: none; }
+    .mobile-quick { display: none; }
+    @media (max-width: 900px) {
+      .nav { min-height: 72px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 11px; }
+      .hero-grid { gap: 30px; }
+      .hero-photo img { height: 370px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, var(--content)); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .mobile-nav { display: flex; position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 12px 17px 18px; flex-direction: column; gap: 4px; background: rgba(255,250,246,.98); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(37,39,55,.09); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease; }
+      .mobile-nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .mobile-nav a { padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700; }
+      .mobile-nav a:hover { background: #fff0e9; }
+      .hero { padding: 48px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { max-width: 560px; font-size: clamp(37px, 10vw, 51px); line-height: 1.16; letter-spacing: -2px; }
+      .hero-copy { font-size: 15px; }
+      .hero-photo { margin: 0 5px; }
+      .hero-photo img { height: min(76vw, 360px); border-radius: 25px; }
+      .photo-note { left: 10px; bottom: 12px; padding: 12px 15px; }
+      .trust-row { gap: 10px 16px; font-size: 11px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      section { padding: 62px 0; }
+      .section-head { margin-bottom: 30px; }
+      h2 { font-size: clamp(28px, 8vw, 36px); }
+      .product-card img { height: 245px; }
+      .card-body { min-height: 0; }
+      .video-card { gap: 13px; }
+      .video-card video { height: 220px; }
+      .price-layout { gap: 26px; }
+      .price-box { padding: 28px 20px; }
+      .contact-panel { gap: 22px; }
+      .contact-actions { width: 100%; }
+      .mobile-quick { display: flex; position: fixed; z-index: 19; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); gap: 9px; padding: 8px; border: 1px solid rgba(240,229,222,.9); border-radius: 18px; background: rgba(255,250,246,.94); box-shadow: 0 12px 35px rgba(23,36,59,.18); backdrop-filter: blur(14px); }
+      .mobile-quick a { flex: 1; min-height: 47px; display: flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none; font-size: 12px; font-weight: 800; }
+      .mobile-quick .quick-call { background: linear-gradient(110deg,#ff7957,#f04d32); color: white; }
+      .mobile-quick .quick-price { background: #fff0e9; color: #d94d31; }
+      footer { padding-bottom: 94px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mobile-nav { transition: none; } }
+
   </style>
 </head>
 <body>
@@ -229,21 +311,25 @@
       <nav class="nav-links" aria-label="Основная навигация">
         <a href="#products">Продукция</a><a href="#materials">Материалы</a><a href="#sizes">Формы и размеры</a><a href="#price">Стоимость</a><a class="nav-phone" href="tel:+79670404860">+7 967 040 48 60</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#products">Продукция</a><a href="#materials">Материалы</a><a href="#sizes">Формы и размеры</a><a href="#price">Стоимость</a><a href="#contacts">Контакты</a><a href="tel:+79670404860">Позвонить: +7 967 040 48 60</a>
+      </nav>
     </div>
   </div>
 
   <header class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Яркое оформление событий</div>
-        <h1>Праздник начинается с деталей</h1>
-        <p class="hero-copy">Флажковые гирлянды для школьных мероприятий, городских праздников, кафе и любых событий, которым не хватает цвета.</p>
-        <div class="hero-actions"><a class="btn" href="#price">Посмотреть стоимость</a><a class="btn btn-light" href="#products">Наша продукция</a></div>
+        <div class="eyebrow">Флажковые гирлянды для ваших событий</div>
+        <h1>Добавим вашему празднику ярких красок</h1>
+        <p class="hero-copy">Яркие флажковые гирлянды для школ, городских праздников, кафе и мероприятий. Подберём оформление и нужную длину под вашу площадку.</p>
+        <div class="hero-actions"><a class="btn" href="tel:+79670404860">Заказать по телефону</a><a class="btn btn-light" href="#products">Смотреть примеры</a></div>
         <div class="trust-row"><span>Продажа от 1 метра</span><span>Любая необходимая длина</span><span>Яркие цвета</span></div>
       </div>
       <div class="hero-photo">
         <img src="images/flags1.jpg" alt="Праздничная гирлянда из флажков" onclick="openLightbox(this.src)">
-        <div class="photo-note"><strong>197 ₽ / метр</strong>Понятная стоимость без лишнего</div>
+        <div class="photo-note"><strong>197 ₽ за метр</strong>Продажа от 1 метра</div>
       </div>
     </div>
   </header>
@@ -314,21 +400,42 @@
     </section>
   </main>
 
+  <div class="mobile-quick" aria-label="Быстрые действия"><a class="quick-call" href="tel:+79670404860">Позвонить</a><a class="quick-price" href="#price">Цена: 197 ₽/м</a></div>
   <footer>© 2026 Флажки для праздников. Все права защищены.</footer>
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="Просмотр изображения"><span class="lightbox-close">×</span><img id="lightbox-img" src="" alt="Увеличенное фото"></div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр изображения"><span class="lightbox-close">×</span><img id="lightbox-img" src="" alt="Увеличенное фото"></div>
   <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-img');
     function openLightbox(src) {
-      const box = document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src = src;
-      box.classList.add('active');
+      lightboxImage.src = src;
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
     function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.src = '';
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') closeLightbox();
+    lightboxImage.addEventListener('click', event => event.stopPropagation());
+    const menuButton = document.querySelector('.menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    function closeMenu() {
+      mobileNav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Открыть меню');
+      menuButton.textContent = '☰';
+    }
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { closeLightbox(); closeMenu(); }
     });
   </script>
 </body>
