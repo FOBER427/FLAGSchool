@@ -1,557 +1,255 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Флажки для праздников</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --accent: #f59e0b;
-            --bg: #ffffff;
-            --text: #1e293b;
-            --card-bg: #f1f5f9;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .header {
-            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            border-radius: 0 0 30px 30px;
-            margin-bottom: 40px;
-        }
-        .header h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        .section {
-            margin: 50px 0;
-        }
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            text-align: center;
-            color: #1e293b;
-            margin-bottom: 30px;
-            letter-spacing: -0.5px;
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .card, .video-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: 1px solid #e2e8f0;
-            text-align: center;
-        }
-        .card:hover, .video-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-        }
-        .card-img {
-            width: 100%;
-            height: 220px;
-            object-fit: contain;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            background: #ffffff;
-            padding: 15px;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .card-img-cover {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .card:hover .card-img,
-        .card:hover .card-img-cover {
-            transform: scale(1.05);
-        }
-        .card h3, .video-card h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--primary);
-            letter-spacing: -0.3px;
-        }
-        .card p, .video-card p {
-            color: #475569;
-            font-size: 0.95rem;
-        }
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin: 12px 0 0 0;
-            text-align: left;
-        }
-        .card ul li {
-            padding: 6px 0 6px 24px;
-            position: relative;
-            color: #475569;
-            font-size: 0.9rem;
-            border-bottom: 1px dashed #cbd5e1;
-        }
-        .card ul li:last-child {
-            border-bottom: none;
-        }
-        .card ul li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-        }
-        .spec-tag {
-            display: inline-block;
-            background: #ffffff;
-            color: var(--primary);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin: 3px;
-        }
-        .price-card {
-            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
-            color: white;
-            text-align: center;
-            border-radius: 20px;
-            padding: 40px 30px;
-            max-width: 380px;
-            margin: 0 auto;
-            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
-        }
-        .price-amount {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin: 10px 0;
-        }
-        .price-size {
-            font-size: 1rem;
-            margin-top: 8px;
-            opacity: 0.95;
-            font-weight: 600;
-            background: rgba(255,255,255,0.2);
-            padding: 6px 14px;
-            border-radius: 20px;
-            display: inline-block;
-        }
-        .contact-box {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
-            border: 1px solid #e2e8f0;
-        }
-        .contact-link {
-            display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            margin: 15px 0;
-            transition: color 0.2s;
-        }
-        .contact-link:hover {
-            color: var(--primary-dark);
-        }
-        .btn {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 14px 32px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin: 10px;
-            transition: background 0.2s, transform 0.2s;
-        }
-        .btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-        .btn-outline {
-            background: white;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-        .btn-outline:hover {
-            background: #eff6ff;
-        }
-        .desc-box {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 30px;
-            border-left: 5px solid var(--primary);
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-        }
-        .desc-box h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            text-align: center;
-            color: var(--primary);
-        }
-        .uses-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-        .uses-column ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .uses-column li {
-            padding: 10px 0 10px 32px;
-            position: relative;
-            color: #475569;
-            font-size: 1rem;
-            border-bottom: 1px dashed #cbd5e1;
-            line-height: 1.5;
-        }
-        .uses-column li:last-child {
-            border-bottom: none;
-        }
-        .uses-column li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        .video-wrapper {
-            width: 100%;
-            height: 260px;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 16px;
-            background: #000;
-        }
-        .video-wrapper video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        footer {
-            background: var(--text);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
-            margin-top: 60px;
-            border-radius: 30px 30px 0 0;
-        }
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-        .lightbox.active {
-            display: flex;
-        }
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-        }
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            background: rgba(255,255,255,0.2);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-        .lightbox-close:hover {
-            background: rgba(255,255,255,0.4);
-        }
-        .zoom-hint {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            background: rgba(0,0,0,0.6);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 { font-size: 2rem; }
-            .section-title { font-size: 1.6rem; }
-            .price-amount { font-size: 2.8rem; }
-            .card-img { height: 180px; }
-            .card-img-cover { height: 200px; }
-            .video-wrapper { height: 200px; }
-            .uses-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Праздничные флажковые гирлянды для школ, мероприятий, улиц и кафе. Продажа от 1 метра.">
+  <title>Флажки для праздников — гирлянды для ярких событий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172b4d;
+      --muted: #64748b;
+      --blue: #2457d6;
+      --blue-dark: #193f9e;
+      --sky: #eaf1ff;
+      --paper: #f7f8fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --gold: #f4b740;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(23,43,77,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Manrope', sans-serif; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    a { color: inherit; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.5px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--blue); color: white; font-size: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; font-size: 13px; font-weight: 700; color: #53627a; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-phone { color: var(--blue) !important; }
+    .hero { padding: 66px 0 74px; overflow: hidden; background: radial-gradient(circle at 85% 12%, #dce8ff 0, transparent 30%), linear-gradient(135deg,#f7f9ff 0%,#edf3ff 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow:before { content: ''; width: 25px; height: 2px; background: var(--gold); }
+    h1 { margin: 18px 0 20px; max-width: 650px; font-size: clamp(38px,5vw,62px); line-height: 1.08; letter-spacing: -2.8px; }
+    .hero-copy { max-width: 530px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 13px; background: var(--blue); color: white; text-decoration: none; font-size: 14px; font-weight: 800; box-shadow: 0 10px 24px rgba(36,87,214,.22); transition: .2s ease; }
+    .btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-light { background: white; color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+    .btn-light:hover { background: #f8faff; color: var(--blue); }
+    .hero-photo { position: relative; }
+    .hero-photo img { width: 100%; height: 430px; object-fit: cover; border-radius: 28px; box-shadow: 0 28px 65px rgba(23,43,77,.2); }
+    .photo-note { position: absolute; left: -22px; bottom: 24px; background: white; border-radius: 16px; padding: 15px 19px; box-shadow: var(--shadow); font-size: 12px; color: var(--muted); }
+    .photo-note strong { display: block; color: var(--ink); font-size: 15px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; color: #53627a; font-size: 12px; font-weight: 700; }
+    .trust-row span:before { content: '✓'; color: var(--blue); margin-right: 8px; font-weight: 900; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin: 0 auto 38px; text-align: center; }
+    .section-kicker { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    h2 { margin: 9px 0 12px; font-size: clamp(29px,3.5vw,42px); line-height: 1.2; letter-spacing: -1.5px; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .product-card { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 26px rgba(23,43,77,.045); transition: .25s ease; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product-card img { width: 100%; height: 235px; object-fit: cover; cursor: zoom-in; }
+    .product-card .card-body { padding: 22px 23px 24px; }
+    h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.4px; }
+    .product-card p, .material-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+    .video-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: center; padding: 16px; background: #172b4d; color: white; border-radius: var(--radius); }
+    .video-card video { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; background: #0c1729; }
+    .video-card p { color: #c4d0e3; font-size: 13px; }
+    .video-card h3 { color: white; }
+    .materials { background: white; }
+    .materials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .material-card { padding: 16px 16px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .material-card img { width: 100%; height: 210px; object-fit: contain; background: #f7f9fc; border-radius: 15px; margin-bottom: 19px; cursor: zoom-in; }
+    .material-card h3, .material-card p { margin-left: 7px; margin-right: 7px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 7px 0; }
+    .tag { padding: 6px 10px; background: var(--sky); color: var(--blue-dark); border-radius: 30px; font-size: 10px; font-weight: 800; }
+    .checks { list-style: none; padding: 0; margin: 13px 7px 0; color: var(--muted); font-size: 12px; }
+    .checks li { padding: 5px 0; }
+    .checks li:before { content: '✓'; color: var(--blue); font-weight: 900; margin-right: 8px; }
+    .shapes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .shape-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 17px; text-align: center; }
+    .shape-card img { width: 100%; height: 210px; object-fit: contain; border-radius: 14px; background: #f7f9fc; cursor: zoom-in; }
+    .shape-card h3 { margin: 17px 0 5px; }
+    .shape-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .price-section { background: linear-gradient(135deg,#172b4d,#244a88); color: white; }
+    .price-section .section-kicker { color: #f8c65c; }
+    .price-section .section-head p { color: #c6d3e8; }
+    .price-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+    .price-copy h2 { font-size: clamp(32px,4vw,48px); }
+    .price-copy p { color: #c6d3e8; max-width: 480px; }
+    .price-box { background: white; color: var(--ink); border-radius: 24px; padding: 34px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,.18); }
+    .price-label { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .price { margin: 5px 0; color: var(--blue); font-size: clamp(52px,6vw,72px); font-weight: 800; line-height: 1.2; letter-spacing: -3px; }
+    .price-desc { font-weight: 800; }
+    .price-size { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 30px; background: var(--sky); color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+    .uses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 38px; }
+    .uses-grid ul { list-style: none; margin: 0; padding: 0; }
+    .uses-grid li { padding: 10px 0; border-bottom: 1px solid #edf0f5; color: #53627a; font-size: 13px; }
+    .uses-grid li:last-child { border: 0; }
+    .uses-grid li:before { content: '✦'; color: var(--gold); margin-right: 10px; }
+    .contact-section { padding-top: 30px; }
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 42px; background: var(--sky); border-radius: 26px; }
+    .contact-panel h2 { margin-top: 0; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; min-width: 250px; }
+    .contact-actions a { text-align: center; text-decoration: none; font-size: 13px; font-weight: 800; }
+    footer { padding: 28px 20px; background: #101f38; color: #aebbd0; text-align: center; font-size: 11px; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 50; padding: 30px; background: rgba(8,16,30,.94); align-items: center; justify-content: center; cursor: zoom-out; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: min(100%,1100px); max-height: 90vh; object-fit: contain; border-radius: 12px; }
+    .lightbox-close { position: absolute; top: 18px; right: 24px; color: white; font-size: 38px; line-height: 1; }
+    @media (max-width: 900px) {
+      .hero-grid { gap: 28px; }
+      .hero-photo img { height: 360px; }
+      .products-grid, .materials-grid, .shapes-grid { grid-template-columns: repeat(2,1fr); }
+      .video-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 15px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 30px,1160px); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; }
+      .hero { padding: 46px 0 55px; }
+      .hero-grid, .price-layout { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1.8px; }
+      .hero-copy { font-size: 15px; }
+      .hero-photo img { height: 280px; }
+      .photo-note { left: 10px; bottom: 12px; }
+      section { padding: 60px 0; }
+      .products-grid, .materials-grid, .shapes-grid { grid-template-columns: 1fr; }
+      .product-card img { height: 230px; }
+      .video-card { grid-template-columns: 1fr; }
+      .video-card video { height: 210px; }
+      .uses-grid { grid-template-columns: 1fr; padding: 22px; gap: 0; }
+      .contact-panel { grid-template-columns: 1fr; padding: 27px 22px; }
+      .contact-actions { min-width: 0; }
+      .trust-row { gap: 12px 18px; }
+    }
+  </style>
 </head>
 <body>
-
-    <div class="header">
-        <div class="container">
-            <h1>🎉 Флажки для праздников</h1>
-            <p>Яркие гирлянды для любых мероприятий и торжеств</p>
-        </div>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-mark">⚑</span><span>Флажки для праздников</span></a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#products">Продукция</a><a href="#materials">Материалы</a><a href="#sizes">Формы и размеры</a><a href="#price">Стоимость</a><a class="nav-phone" href="tel:+79670404860">+7 967 040 48 60</a>
+      </nav>
     </div>
+  </div>
 
-    <div class="container">
-        
-        <div class="section">
-            <h2 class="section-title">Наша продукция</h2>
-            <div class="grid-3">
-                <!-- Ряд 1 -->
-                <div class="card">
-                    <img src="images/flags1.jpg" alt="Гирлянда из флажков" class="card-img-cover" onclick="openLightbox(this.src)">
-                    <h3>Праздничные гирлянды</h3>
-                    <p>Идеальное решение для украшения залов и улиц</p>
-                </div>
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <video controls>
-                            <source src="videos/12.mp4" type="video/mp4">
-                            Ваш браузер не поддерживает видео.
-                        </video>
-                    </div>
-                    <h3>Оформление событий</h3>
-                    <p>Создаем атмосферу торжества за считанные минуты</p>
-                </div>
-                <div class="card">
-                    <img src="images/flags3.jpg" alt="Флажки крупным планом" class="card-img-cover" onclick="openLightbox(this.src)">
-                    <h3>Высокое качество</h3>
-                    <p>Прочные материалы и яркие стойкие цвета</p>
-                </div>
-                
-                <!-- Ряд 2 (Новые элементы) -->
-                <div class="card">
-                    <img src="images/flags20.jpg" alt="Сочетания с другими гирляндами" class="card-img-cover" onclick="openLightbox(this.src)">
-                    <h3>Сочетания с другими гирляндами</h3>
-                    <p>Гармоничное дополнение к любому декору</p>
-                </div>
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <video controls>
-                            <!-- Рекомендуется использовать формат .mp4 вместо .mov для лучшей совместимости с браузерами -->
-                            <source src="videos/flags22.mp4" type="video/mp4">
-                            Ваш браузер не поддерживает видео.
-                        </video>
-                    </div>
-                    <h3>Уличные кофейни</h3>
-                    <p>Создаем уютную атмосферу на открытом воздухе</p>
-                </div>
-                <div class="card">
-                    <img src="images/flags21.jpg" alt="Долговечные флажки" class="card-img-cover" onclick="openLightbox(this.src)">
-                    <h3>Долговечные</h3>
-                    <p>Устойчивы к выцветанию и любым погодным условиям</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">Материалы</h2>
-            <div class="grid-3">
-                <div class="card">
-                    <img src="images/flags12.jpg" alt="Ткань" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Ткань</h3>
-                    <ul>
-                        <li>Цвет: белый</li>
-                        <li>Цвет: синий</li>
-                        <li>Цвет: красный</li>
-                        <li>Состав: таффета, полиэстер</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <img src="images/flags15.jpg" alt="Лента" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Лента киперная</h3>
-                    <p style="font-weight: 700; color: var(--primary); margin: 8px 0;">ГОСТ 4514-78</p>
-                    <div style="margin: 10px 0;">
-                        <span class="spec-tag">Толщина 0.38 мм</span>
-                        <span class="spec-tag">Ширина 20 мм</span>
-                    </div>
-                    <ul>
-                        <li>Удобно завязывать</li>
-                        <li>Защищает от переломов и сгибов</li>
-                        <li>Быстро сохнет</li>
-                        <li>Выдерживает большую нагрузку</li>
-                        <li>Качественный хлопок</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <img src="images/flags17.png" alt="Продажа" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Продажа</h3>
-                    <p>От 1 метра под ваши задачи</p>
-                    <p style="margin-top: 10px; font-weight: 600; color: var(--primary);">Любая необходимая длина</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">Форма и размеры</h2>
-            <div class="grid-3">
-                <div class="card">
-                    <img src="images/flags5.png" alt="Треугольные флажки" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Треугольные</h3>
-                    <p>Классический и самый популярный вариант</p>
-                </div>
-                <div class="card">
-                    <img src="images/flags6.png" alt="Прямоугольные флажки" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Прямоугольные</h3>
-                    <p>Строгий и аккуратный внешний вид</p>
-                </div>
-                <div class="card">
-                    <img src="images/flags16.jpg" alt="Индивидуальный размер" class="card-img" onclick="openLightbox(this.src)">
-                    <h3>Индивидуально</h3>
-                    <p>Любые размер и цвет флажков по вашему запросу</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">Стоимость</h2>
-            <div class="price-card">
-                <div class="price-amount">197 ₽</div>
-                <p style="font-size: 1.3rem; font-weight: 700; margin: 10px 0;">за 1 метр гирлянды</p>
-                <div class="price-size">Размер флажка 12 см на 20 см</div>
-                <p style="margin-top: 15px;">Продажа от 1 метра</p>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="desc-box">
-                <h3>Идеально подходит для:</h3>
-                <div class="uses-grid">
-                    <div class="uses-column">
-                        <ul>
-                            <li>Школьных мероприятий и выпускных</li>
-                            <li>Государственных и патриотических торжеств</li>
-                            <li>Корпоративных событий и тимбилдингов</li>
-                            <li>Детских праздников и дней рождения</li>
-                            <li>Спортивных соревнований и марафонов</li>
-                        </ul>
-                    </div>
-                    <div class="uses-column">
-                        <ul>
-                            <li>Ярмарок и торговых выставок</li>
-                            <li>Уличных фестивалей и городских праздников</li>
-                            <li>Открытия магазинов и новых объектов</li>
-                            <li>Концертных площадок и музыкальных фестивалей</li>
-                            <li>Фотозон и праздничного оформления помещений</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="contact-box">
-                <h2 class="section-title" style="margin-bottom: 10px;">Готовы сделать заказ?</h2>
-                <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 20px;">Свяжитесь с нами любым удобным способом</p>
-                
-                <a href="tel:+79670404860" class="contact-link">📞 +7 967 040 48 60</a>
-                <a href="mailto:5071943@gmail.com" class="contact-link">✉️ 5071943@gmail.com</a>
-                
-                <div style="margin-top: 30px;">
-                    <a href="tel:+79670404860" class="btn">Позвонить</a>
-                    <a href="mailto:5071943@gmail.com" class="btn btn-outline">Написать письмо</a>
-                </div>
-            </div>
-        </div>
-
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Яркое оформление событий</div>
+        <h1>Праздник начинается с деталей</h1>
+        <p class="hero-copy">Флажковые гирлянды для школьных мероприятий, городских праздников, кафе и любых событий, которым не хватает цвета.</p>
+        <div class="hero-actions"><a class="btn" href="#price">Посмотреть стоимость</a><a class="btn btn-light" href="#products">Наша продукция</a></div>
+        <div class="trust-row"><span>Продажа от 1 метра</span><span>Любая необходимая длина</span><span>Яркие цвета</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/flags1.jpg" alt="Праздничная гирлянда из флажков" onclick="openLightbox(this.src)">
+        <div class="photo-note"><strong>197 ₽ / метр</strong>Понятная стоимость без лишнего</div>
+      </div>
     </div>
+  </header>
 
-    <footer>
-        <p>© 2026 Флажки для праздников. Все права защищены.</p>
-    </footer>
+  <main>
+    <section id="products">
+      <div class="wrap">
+        <div class="section-head"><div class="section-kicker">Что предлагаем</div><h2>Гирлянды для любого повода</h2><p>Подберите оформление под площадку, формат события и нужное настроение.</p></div>
+        <div class="products-grid">
+          <article class="product-card"><img src="images/flags1.jpg" alt="Праздничные гирлянды" onclick="openLightbox(this.src)"><div class="card-body"><h3>Праздничные гирлянды</h3><p>Для украшения залов, улиц и открытых площадок.</p></div></article>
+          <article class="product-card"><img src="images/flags3.jpg" alt="Флажки крупным планом" onclick="openLightbox(this.src)"><div class="card-body"><h3>Яркие и аккуратные</h3><p>Прочные материалы и насыщенные цвета.</p></div></article>
+          <article class="product-card"><img src="images/flags20.jpg" alt="Флажки в праздничном оформлении" onclick="openLightbox(this.src)"><div class="card-body"><h3>Сочетание с декором</h3><p>Гармонично дополняют другие элементы оформления.</p></div></article>
+          <article class="product-card"><img src="images/flags21.jpg" alt="Долговечные флажки" onclick="openLightbox(this.src)"><div class="card-body"><h3>Для улицы и помещения</h3><p>Подходят для оформления разных площадок.</p></div></article>
+          <article class="product-card"><img src="images/flags16.jpg" alt="Флажки индивидуального размера" onclick="openLightbox(this.src)"><div class="card-body"><h3>Индивидуальный формат</h3><p>Размер и цвет можно подобрать под ваш запрос.</p></div></article>
+          <article class="product-card"><img src="images/flags12.jpg" alt="Материалы для флажков" onclick="openLightbox(this.src)"><div class="card-body"><h3>Материалы</h3><p>Ткань и комплектующие для изготовления гирлянд.</p></div></article>
+        </div>
+        <div class="video-grid">
+          <article class="video-card"><video controls preload="metadata"><source src="videos/12.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div><h3>Оформление событий</h3><p>Посмотрите, как флажки работают в реальном оформлении.</p></div></article>
+          <article class="video-card"><video controls preload="metadata"><source src="videos/flags22.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div><h3>Уличные пространства</h3><p>Добавьте яркие детали кафе, ярмарке или летней площадке.</p></div></article>
+        </div>
+      </div>
+    </section>
 
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <div class="lightbox-close">×</div>
-        <img id="lightbox-img" src="" alt="Увеличенное фото">
-        <div class="zoom-hint">Нажмите в любом месте, чтобы закрыть</div>
-    </div>
+    <section class="materials" id="materials">
+      <div class="wrap">
+        <div class="section-head"><div class="section-kicker">Из чего сделано</div><h2>Материалы и исполнение</h2><p>Основные характеристики материалов и варианты заказа.</p></div>
+        <div class="materials-grid">
+          <article class="material-card"><img src="images/flags12.jpg" alt="Ткань для флажков" onclick="openLightbox(this.src)"><h3>Ткань</h3><p>Таффета, полиэстер. Доступны белый, синий и красный цвета.</p><div class="tags"><span class="tag">Белый</span><span class="tag">Синий</span><span class="tag">Красный</span></div></article>
+          <article class="material-card"><img src="images/flags15.jpg" alt="Киперная лента" onclick="openLightbox(this.src)"><h3>Лента киперная</h3><p><strong>ГОСТ 4514-78</strong></p><div class="tags"><span class="tag">Толщина 0,38 мм</span><span class="tag">Ширина 20 мм</span></div><ul class="checks"><li>Удобно завязывать</li><li>Быстро сохнет</li><li>Выдерживает нагрузку</li><li>Качественный хлопок</li></ul></article>
+          <article class="material-card"><img src="images/flags17.png" alt="Продажа гирлянд от одного метра" onclick="openLightbox(this.src)"><h3>Заказ нужной длины</h3><p>Продажа от 1 метра. Можно заказать любую необходимую длину.</p><div class="tags"><span class="tag">От 1 метра</span><span class="tag">Под ваши задачи</span></div></article>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        function openLightbox(src) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-    </script>
+    <section id="sizes">
+      <div class="wrap">
+        <div class="section-head"><div class="section-kicker">Выберите вариант</div><h2>Форма и размеры</h2><p>Классические решения и изготовление по индивидуальному запросу.</p></div>
+        <div class="shapes-grid">
+          <article class="shape-card"><img src="images/flags5.png" alt="Треугольные флажки" onclick="openLightbox(this.src)"><h3>Треугольные</h3><p>Классический и популярный вариант.</p></article>
+          <article class="shape-card"><img src="images/flags6.png" alt="Прямоугольные флажки" onclick="openLightbox(this.src)"><h3>Прямоугольные</h3><p>Строгий и аккуратный внешний вид.</p></article>
+          <article class="shape-card"><img src="images/flags16.jpg" alt="Индивидуальный размер флажков" onclick="openLightbox(this.src)"><h3>Индивидуально</h3><p>Размер и цвет по вашему запросу.</p></article>
+        </div>
+      </div>
+    </section>
 
+    <section class="price-section" id="price">
+      <div class="wrap price-layout">
+        <div class="price-copy"><div class="section-kicker">Стоимость</div><h2>Простая цена. Яркий результат.</h2><p>Гирлянды продаются от одного метра. Если нужна большая длина или оформление под конкретную площадку, свяжитесь с нами.</p></div>
+        <div class="price-box"><div class="price-label">Стоимость гирлянды</div><div class="price">197 ₽</div><div class="price-desc">за 1 метр</div><div class="price-size">Размер флажка: 12 × 20 см</div><p style="margin:18px 0 0;color:#64748b;font-size:12px">Продажа от 1 метра</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="section-kicker">Где пригодится</div><h2>Для событий любого масштаба</h2><p>От школьного праздника до городского фестиваля.</p></div>
+        <div class="uses-grid">
+          <ul><li>Школьные мероприятия и выпускные</li><li>Государственные и патриотические торжества</li><li>Корпоративы и тимбилдинги</li><li>Детские праздники и дни рождения</li><li>Спортивные соревнования и марафоны</li></ul>
+          <ul><li>Ярмарки и торговые выставки</li><li>Уличные фестивали и городские праздники</li><li>Открытие магазинов и новых объектов</li><li>Концертные площадки и музыкальные фестивали</li><li>Фотозоны и оформление помещений</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="wrap contact-panel">
+        <div><div class="section-kicker">Связаться с нами</div><h2>Обсудим ваш заказ?</h2><p>Позвоните или напишите. Поможем подобрать гирлянду и нужную длину.</p></div>
+        <div class="contact-actions"><a class="btn" href="tel:+79670404860">Позвонить: +7 967 040 48 60</a><a class="btn btn-light" href="mailto:5071943@gmail.com">Написать на почту</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Флажки для праздников. Все права защищены.</footer>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="Просмотр изображения"><span class="lightbox-close">×</span><img id="lightbox-img" src="" alt="Увеличенное фото"></div>
+  <script>
+    function openLightbox(src) {
+      const box = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      box.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeLightbox();
+    });
+  </script>
 </body>
 </html>
